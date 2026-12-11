@@ -56,3 +56,33 @@ This Python program recommends a random book based on the user's chosen genre. U
 - `for` loops
 - `break` and `continue`
 
+
+# Week 08 - Campus Cafe Order Desk
+
+## 1. AI Tool Used
+
+I used ChatGPT as an AI tool.
+
+I was able to complete the first parts of the assignment by myself. However, some parts became more challenging. I asked ChatGPT to provide the code with explanations. First, I requested the code, and then I asked for step-by-step explanations. I also asked ChatGPT to explain Python concepts as if Python were a new language that I was learning.
+
+## 2. Prompt Used
+
+I asked ChatGPT to help me complete the Campus Cafe Order Desk project. I requested beginner-friendly code examples and step-by-step explanations. I also asked it to explain the purpose of each class, method, function, and file operation so that I could understand the logic instead of only memorizing the code.
+
+## 3. Changes Made
+
+- Organized the project into three Python files: `main.py`, `cafe.py`, and `storage.py`.
+- Created the menu file with six products from three different categories.
+- Implemented menu loading, order processing, stock updates, and report generation.
+- Reviewed the code and made sure the different modules worked together.
+
+## 4. Testing
+
+The program was tested with different commands and inputs.
+
+- Tested displaying the menu and checking product information.
+- Created orders using valid product codes and quantities.
+- Tested invalid product codes and insufficient stock.
+- Checked order history after creating orders.
+- Generated a report and checked the saved report file.
+- Checked whether product stocks were updated after successful orders.
