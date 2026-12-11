@@ -1,6 +1,12 @@
-from pathlib import Path
-from cafe import MenuItem, Order
-from storage import load_menu, save_menu, append_order, load_orders, write_report
+
+from cafe import Order
+from storage import (
+    load_menu,
+    save_menu,
+    append_order,
+    load_orders,
+    write_report
+)
 
 
 def main():
@@ -13,7 +19,9 @@ def main():
     print(f"Campus Cafe Order Desk - {len(menu)} items loaded")
 
     while True:
-        command = input("menu / order / history / report / quit: ").strip().lower()
+        command = input(
+            "\nmenu / order / history / report / quit: "
+        ).strip().lower()
 
         if command == "menu":
             for item in menu.values():
@@ -31,7 +39,9 @@ def main():
             order = Order(order_id, customer)
 
             while True:
-                code = input("Item code (or done): ").strip().upper()
+                code = input(
+                    "Item code (or done): "
+                ).strip().upper()
 
                 if code == "DONE":
                     break
@@ -74,6 +84,7 @@ def main():
             else:
                 for order_id, customer, items, total in orders:
                     item_count = sum(items.values())
+
                     print(
                         f"{order_id} | {customer} | "
                         f"{item_count} items | {total:.2f} TRY"
@@ -95,43 +106,57 @@ def main():
 
             for order_id, customer, items, total in orders:
                 for code, quantity in items.items():
-                    sold_items[code] = sold_items.get(code, 0) + quantity
+                    sold_items[code] = (
+                        sold_items.get(code, 0) + quantity
+                    )
 
                     if code in menu:
                         category = menu[code].category
+
                         category_sales[category] = (
                             category_sales.get(category, 0) + quantity
                         )
 
             if sold_items:
                 best_code = max(sold_items, key=sold_items.get)
-                best_seller = (
-                    f"{menu[best_code].name} ({sold_items[best_code]} sold)"
-                    if best_code in menu
-                    else f"{best_code} ({sold_items[best_code]} sold)"
-                )
+
+                if best_code in menu:
+                    best_seller = (
+                        f"{menu[best_code].name} "
+                        f"({sold_items[best_code]})"
+                    )
+                else:
+                    best_seller = (
+                        f"{best_code} ({sold_items[best_code]})"
+                    )
             else:
                 best_seller = "none"
 
             low_stock = [
-                item.name
+                f"{item.name} ({item.stock})"
                 for item in menu.values()
                 if item.stock < 5
             ]
 
-            if not low_stock:
-                low_stock_text = "none"
-            else:
+            if low_stock:
                 low_stock_text = ", ".join(low_stock)
+            else:
+                low_stock_text = "none"
 
             report_lines = [
-                f"Number of orders: {number_of_orders}",
-                f"Total revenue: {revenue:.2f} TRY",
+                f"Orders: {number_of_orders}",
+                f"Revenue: {revenue:.2f} TRY",
                 f"Average order: {average:.2f} TRY",
                 f"Best seller: {best_seller}",
-                f"Items sold by category: {category_sales}",
-                f"Low stock: {low_stock_text}"
+                "Items sold by category:"
             ]
+
+            for category in ("coffee", "tea", "food"):
+                report_lines.append(
+                    f"  {category}: {category_sales.get(category, 0)}"
+                )
+
+            report_lines.append(f"Low stock: {low_stock_text}")
 
             for line in report_lines:
                 print(line)

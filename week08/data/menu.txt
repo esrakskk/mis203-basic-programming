@@ -1,6 +1,6 @@
-C01|Latte|coffee|85.00|16
+C01|Latte|coffee|85.00|12
 C02|Americano|coffee|70.00|13
 T01|Green Tea|tea|45.00|30
-T02|Turkish Tea|tea|20.00|47
+T02|Turkish Tea|tea|20.00|45
 F01|Cheesecake|food|110.00|2
 F02|Toast|food|90.00|10

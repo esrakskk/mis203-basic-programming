@@ -1,4 +1,7 @@
+
 CATEGORIES = ("coffee", "tea", "food")
+
+
 class MenuItem:
     def __init__(self, code, name, category, price, stock):
         self.code = code
@@ -17,10 +20,17 @@ class MenuItem:
         return False
 
     def to_line(self):
-        return f"{self.code}|{self.name}|{self.category}|{self.price:.2f}|{self.stock}"
+        return (
+            f"{self.code}|{self.name}|{self.category}|"
+            f"{self.price:.2f}|{self.stock}"
+        )
 
     def __str__(self):
-        return f"{self.code} {self.name} {self.category} {self.price:.2f} TRY stock: {self.stock}"
+        return (
+            f"{self.code:<3}  {self.name:<14} "
+            f"{self.category:<8} {self.price:>6.2f} TRY   "
+            f"stock: {self.stock}"
+        )
 
 
 class Order:
@@ -32,7 +42,9 @@ class Order:
     def add(self, item, quantity):
         if item.sell(quantity):
             line_total = item.price * quantity
-            self.lines.append((item.code, item.name, quantity, line_total))
+            self.lines.append(
+                (item.code, item.name, quantity, line_total)
+            )
             return True
         return False
 
@@ -48,27 +60,27 @@ class Order:
         return self.subtotal() - self.discount()
 
     def to_line(self):
-        lines_text = ";".join(
-            f"{code},{name},{quantity},{line_total:.2f}"
+        items = ",".join(
+            f"{code}:{quantity}"
             for code, name, quantity, line_total in self.lines
         )
-        return f"{self.order_id}|{self.customer}|{lines_text}|{self.subtotal():.2f}|{self.discount():.2f}|{self.total():.2f}"
+
+        return (
+            f"{self.order_id}|{self.customer}|"
+            f"{items}|{self.total():.2f}"
+        )
 
     def receipt(self):
         receipt_text = [
-            "CAMPUS CAFE",
-            f"Order ID: {self.order_id}",
-            f"Customer: {self.customer}",
-            ""
+            f"--- Order {self.order_id}: {self.customer} ---"
         ]
 
         for code, name, quantity, line_total in self.lines:
             receipt_text.append(
-                f"{name} x {quantity} - {line_total:.2f} TRY"
+                f"{quantity} x {name:<16}{line_total:>7.2f} TRY"
             )
 
         receipt_text.extend([
-            "",
             f"Subtotal: {self.subtotal():.2f} TRY",
             f"Discount: {self.discount():.2f} TRY",
             f"Total: {self.total():.2f} TRY"

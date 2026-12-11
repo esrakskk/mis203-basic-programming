@@ -1,3 +1,4 @@
+
 from pathlib import Path
 from cafe import MenuItem, CATEGORIES
 
@@ -13,6 +14,7 @@ def load_menu():
     with MENU_FILE.open("r", encoding="utf-8") as file:
         for line_number, line in enumerate(file, start=1):
             line = line.strip()
+
             if not line:
                 continue
 
@@ -32,13 +34,14 @@ def load_menu():
                 continue
 
             code = code.strip().upper()
+            name = name.strip()
             category = category.strip().lower()
 
             if category not in CATEGORIES:
                 print(f"Skipped line {line_number}: {line}")
                 continue
 
-            item = MenuItem(code, name.strip(), category, price, stock)
+            item = MenuItem(code, name, category, price, stock)
             menu[code] = item
 
     return menu
@@ -54,14 +57,7 @@ def append_order(order):
     DATA.mkdir(exist_ok=True)
 
     with ORDERS_FILE.open("a", encoding="utf-8") as file:
-        items = ",".join(
-            f"{code}:{quantity}"
-            for code, name, quantity, line_total in order.lines
-        )
-
-        file.write(
-            f"{order.order_id}|{order.customer}|{items}|{order.total():.2f}\n"
-        )
+        file.write(order.to_line() + "\n")
 
 
 def load_orders():
@@ -89,6 +85,7 @@ def load_orders():
                 total = float(total_text)
 
                 items = {}
+
                 if items_text:
                     for pair in items_text.split(","):
                         code, quantity = pair.split(":")
